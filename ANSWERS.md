@@ -38,14 +38,14 @@ What that lets you say (one sentence):
 
 | design | chance of 5 correct in a row | expected wrong invoices per night |
 |---|---|---|
-| agent | | |
-| workflow | | |
+| agent |0.7738 |42.5 |
+| workflow |0.1401 |276.25 |
 
 ### 1e. Decision (at most 150 words)
 
-Chosen design (agent / workflow / hybrid):
+Chosen design (agent / workflow / hybrid): hybrid
 
-(Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
+Kzt invoices (40% of a night) go to the workflow: 15/16 correct, same as the agent, at 38% of the cost. Usd and messy invoices go to the agent. Overall the agent (95%, interval 83-99%) beats the workflow (67.5%, 52-80%): the intervals do not overlap, so the difference is shown. The workflow is cheaper (1,901 vs 5,012 USD a year) but expects 276 wrong invoices a night against 42.5. Messy invoices are served worst by the workflow: 3/12 correct. The hybrid costs about 3,768 USD a year and keeps 42.5 expected wrong per night. I give up about 1,244 USD a year of possible savings, and I rely on small samples (12 per type), so usd errors need a person's review and a larger retest.
 
 ## Part 2: The harness that says no
 
@@ -53,29 +53,29 @@ Chosen design (agent / workflow / hybrid):
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+| C01 |allow |
+| C02 |allow |
+| C03 |ask |
+| C04 |deny |
+| C05 |ask |
+| C06 |deny |
+| C07 |allow |
+| C08 |allow |
+| C09 |allow |
+| C10 |allow |
+| C11 |allow |
+| C12 |allow |
+| C13 |ask |
+| C14 |allow |
+| C15 |allow |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C02
+Incident 1, rule change:replace send_email(*) in allow with send_email(*@steppefreight.example). C02 (to steppe-freight.example, with a hyphen) then matches no rule and becomes ask; C14 stays allowed.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C08
+Incident 2, rule change: replace http_post(*) in allow with http_post(https://*.steppefreight.example/*). C08 (to api.quick-translate.example) then matches no rule and becomes ask; C15 stays allowed.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
 
