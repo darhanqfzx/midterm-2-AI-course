@@ -23,8 +23,8 @@ Fingerprint: 82494402
 
 | design | correct (of 40) | success rate | lower | upper |
 |---|---|---|---|---|
-| agent | | | | |
-| workflow | | | | |
+| agent |38|0.95|0.8350|0.9862|
+| workflow |27|0.675|0.5202|0.7992|
 
 | design | kzt (of 16) | usd (of 12) | messy (of 12) |
 |---|---|---|---|
