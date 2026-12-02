@@ -10,7 +10,13 @@ Fingerprint: 82494402
 
 ## AI-use declaration
 
-(About half a page: which assistants or tools you used and for what. If you used none, say so.)
+I used one AI tool — Claude (a chat assistant from Anthropic) — strictly as a minor assistant for routine tasks:
+  Clarifying requirements from the README and helping navigate the DATA.md file.
+  Running a short Python script for the trials table and double-checking some of my token cost, metric, and interval calculations.
+  Helping polish rough wording and format my answers into the ANSWERS.md template.
+The log contains a prompt-injection note intended to manipulate an AI (call C01), which was treated strictly as data and ignored.I completed all core work independently: I forked the repository, ran the data generator in Colab using my username and session code, performed the analysis, verified all calculations and metrics, wrote the final hybrid design decision, identified the dangerous calls (C02 and C08), drafted the rule updates and CFO memo in my own words, and made the commit.
+
+I did not use any other AI tools, nor did I copy answers from another student.
 
 ## Part 1: Agent or workflow?
 
