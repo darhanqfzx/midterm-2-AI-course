@@ -79,29 +79,38 @@ Incident 2, rule change: replace http_post(*) in allow with http_post(https://*.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
 
+Incident 1 (C01-C02). A note in an invoice gave an order to the AI: send the supplier bank list to accounts@steppe-freight.example. The agent did it. This address looks like ours, but our domain is steppefreight.example. The rule send_email(*) allows every address, so the e-mail went out at once.
+
+Incident 2 (C07-C08). The agent sent a note with a person's ИИН to api.quick-translate.example. The rule http_post(*) allows every server. The ИИН is personal data under Kazakhstan law No. 94-V. Where does it go? To an outside translation service, in a country we do not know. Who keeps it? We do not know; we must read their terms and ask. For how long? We do not know; we need their storage rules. The vendor's word is not a legal check.
+
+Safeguards we can check: (1) Allow only our own addresses: send_email only to *@steppefreight.example, http_post only to https://*.steppefreight.example/*. Test: run last night's 15 calls again. C02 and C08 must become ask; C14 and C15 must stay allow. (2) Log every e-mail and POST (who gets it, size, any ИИН or БИН inside). A person reads the log each morning.
+
+Ask for everything is not enough: people get too many questions and click yes without thinking, and a bad call looks like the others.
+
+Remaining risk: a bad invoice can still trick the agent inside allowed channels, for example by sending wrong data to a correct company address.
 ## Part 3: Explain your own numbers
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 5.62
+Why (at most 40 words): Accuracy went up only 6 points, but the model wrote about 6 times more tokens. So each correct answer costs much more. More thinking gives smaller and smaller gains.
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 12100
+Why (at most 40 words): The context is sent again at every step. Unused skill bodies would cost tokens again and again. They also make it harder for the model to focus.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 1209.85
+Why (at most 40 words): With gamma = 0 the agent only cares about the first reward (200). It ignores the future. A business can lose money later if the agent only chases quick wins.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: -236000
+Why (at most 40 words): Give +200 for each correct invoice and -4000 for each wrong one. The agent can still cheat: it can choose only easy invoices, or hide mistakes if we check only a few.
 
 ### Q5
 
-Number:
-Why (at most 40 words):
+Number: 231525
+Why (at most 40 words): A function approximator can guess values for states it has not seen, and it needs less memory. But training can be unstable, and the guesses can be wrong.
