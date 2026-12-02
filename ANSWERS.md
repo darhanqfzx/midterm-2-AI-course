@@ -18,8 +18,8 @@ Fingerprint: 82494402
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent |4778| | | | | |
-| workflow | | | | | | |
+| agent |4778|19341|1350|0.01615452|13.7313|5011.94|
+| workflow |2226|3813|500|0.00612876|5.2094|1901.45|
 
 | design | correct (of 40) | success rate | lower | upper |
 |---|---|---|---|---|
